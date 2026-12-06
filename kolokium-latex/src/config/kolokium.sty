@@ -1,0 +1,305 @@
+% =============================================================================
+% kolokium.sty
+%
+% Gaya Makalah Kolokium Program Studi Sarjana Ilmu Komputer IPB.
+% Sumber: "Template Makalah Kolokium SKOM_vDes2024.docx".
+% Font, sitasi, dan daftar pustaka mengikuti ../../ipb-thesis-latex
+% (ipb-thesis.sty) agar makalah dan skripsi memakai gaya yang sama.
+% =============================================================================
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{kolokium}[2026/12/06 v1.0 Makalah Kolokium SKOM IPB]
+
+% -----------------------------------------------------------------------------
+% 1. Mesin, bahasa, dan font (Times New Roman 12 pt)
+% -----------------------------------------------------------------------------
+\RequirePackage{iftex}
+\ifPDFTeX
+  \RequirePackage[T1]{fontenc}
+  \RequirePackage[utf8]{inputenc}
+  \RequirePackage{newtxtext}
+  \RequirePackage{newtxmath}
+  \PackageWarningNoLine{kolokium}{Gunakan LuaLaTeX agar Times New Roman asli dapat dipakai}
+\else
+  \RequirePackage{fontspec}
+  \RequirePackage{unicode-math}
+  \IfFontExistsTF{Times New Roman}{%
+    \setmainfont{Times New Roman}[Ligatures=TeX]
+  }{%
+    \setmainfont{TeX Gyre Termes}[Ligatures=TeX]
+    \PackageWarningNoLine{kolokium}{Times New Roman tidak ditemukan; memakai TeX Gyre Termes}
+  }
+  \IfFontExistsTF{TeX Gyre Termes Math}{%
+    \setmathfont{TeX Gyre Termes Math}%
+  }{%
+    \setmathfont{texgyretermes-math.otf}%
+  }
+\fi
+\RequirePackage[main=indonesian,english,provide=*]{babel}
+\frenchspacing
+\AtBeginDocument{\frenchspacing}
+
+% -----------------------------------------------------------------------------
+% 2. Kertas, margin, spasi, dan paragraf
+%    DOCX: A4, atas 3 cm, bawah 3 cm, kiri 4 cm, kanan 3 cm, satu sisi.
+% -----------------------------------------------------------------------------
+\RequirePackage[
+  a4paper,
+  left=4cm,
+  right=3cm,
+  top=3cm,
+  bottom=3cm,
+  headheight=15pt,
+  headsep=24pt,
+  footskip=30pt
+]{geometry}
+
+\RequirePackage{setspace}
+% Spasi tunggal Word untuk Times New Roman 12 pt (sama dengan ipb-thesis.sty).
+\setstretch{0.956}
+\raggedbottom
+\RequirePackage{indentfirst}
+\setlength{\parindent}{1cm}
+\setlength{\parskip}{0pt}
+\tolerance=5000
+\setlength{\emergencystretch}{5em}
+% Templat Word tidak mengaktifkan pemenggalan kata otomatis.
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\intextsep}{12pt plus 2pt minus 2pt}
+
+% -----------------------------------------------------------------------------
+% 3. Nomor halaman: kanan atas. Sampul dan halaman judul tanpa nomor.
+% -----------------------------------------------------------------------------
+\RequirePackage{fancyhdr}
+\fancypagestyle{kolokium}{%
+  \fancyhf{}%
+  \fancyhead[R]{\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0pt}%
+}
+\pagestyle{kolokium}
+
+% -----------------------------------------------------------------------------
+% 4. Judul bagian (tanpa nomor)
+%    \section        : Heading 1, 14 pt tebal, tengah (PENDAHULUAN)
+%    \subsection     : Heading 2, 12 pt tebal, tengah (Latar Belakang)
+%    \subsubsection  : 12 pt tebal, rata kiri (Pengumpulan Data)
+% -----------------------------------------------------------------------------
+\RequirePackage{titlesec}
+\setcounter{secnumdepth}{0}
+
+\titleformat{\section}[block]
+  {\normalfont\fontsize{14pt}{17pt}\selectfont\bfseries\filcenter}{}{0pt}{}
+\titlespacing*{\section}{0pt}{12pt}{12pt}
+
+\titleformat{\subsection}[block]
+  {\normalfont\normalsize\bfseries\filcenter}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{12pt}{6pt}
+
+\titleformat{\subsubsection}[block]
+  {\normalfont\normalsize\bfseries}{}{0pt}{}
+\titlespacing*{\subsubsection}{0pt}{12pt}{0pt}
+
+% -----------------------------------------------------------------------------
+% 5. Caption: "Tabel 1  Judul" di atas tabel, "Gambar 1  Judul" di bawah gambar
+% -----------------------------------------------------------------------------
+\RequirePackage{caption}
+\DeclareCaptionLabelSeparator{ipbspace}{\hspace{0.5em}}
+\captionsetup{
+  font=normalsize,
+  labelfont={},
+  textfont={},
+  labelsep=ipbspace,
+  justification=centering,
+  singlelinecheck=true
+}
+\captionsetup[table]{name=Tabel, position=above, skip=3pt}
+\captionsetup[figure]{name=Gambar, position=below, skip=6pt}
+
+% -----------------------------------------------------------------------------
+% 6. Tabel, gambar, matematika, dan daftar
+% -----------------------------------------------------------------------------
+\RequirePackage{graphicx}
+\RequirePackage{float}
+\RequirePackage[table]{xcolor}
+\RequirePackage{array}
+\RequirePackage{tabularx}
+\RequirePackage{multirow}
+\RequirePackage{booktabs}
+\RequirePackage{amsmath}
+\RequirePackage{enumitem}
+
+\AddToHook{env/table/begin}{\centering}
+\AddToHook{env/figure/begin}{\centering}
+
+% DOCX: daftar huruf "a" (tanpa titik) menjorok 1 cm; butir menjorok 1,5 cm.
+\setlist{itemsep=0pt,parsep=0pt,topsep=0pt,partopsep=0pt}
+\setlist[enumerate,1]{label=\alph*,leftmargin=1cm,labelwidth=0.4cm,labelsep=0.24cm,align=left}
+\setlist[enumerate,2]{label=\arabic*.,leftmargin=0.5cm,labelwidth=0.4cm,labelsep=0.1cm,align=left}
+\setlist[itemize,1]{label=\textbullet,leftmargin=1.5cm,labelwidth=0.3cm,labelsep=0.2cm,align=left}
+\setlist[itemize,2]{label=\textbullet,leftmargin=0.5cm,labelwidth=0.3cm,labelsep=0.2cm,align=left}
+
+% Sel hitam pada tabel jadwal (Gantt).
+\newcommand{\jadwalterisi}{\cellcolor{black}}
+
+% -----------------------------------------------------------------------------
+% 7. Sitasi dan daftar pustaka: nama-tahun (sama dengan ipb-thesis.sty)
+% -----------------------------------------------------------------------------
+\RequirePackage[style=english]{csquotes}
+\RequirePackage[
+  backend=biber,
+  style=authoryear,
+  natbib=true,
+  sorting=nyt,
+  sortcites=true,
+  language=english,
+  autolang=none,
+  giveninits=true,
+  uniquename=false,
+  uniquelist=false,
+  maxcitenames=2,
+  mincitenames=1,
+  maxbibnames=5,
+  minbibnames=5,
+  isbn=false,
+  doi=true,
+  url=true,
+  urldate=long,
+  eprint=false
+]{biblatex}
+
+\renewcommand*{\revsdnamepunct}{\addspace}
+\renewcommand*{\bibinitperiod}{}
+\renewcommand*{\bibinitdelim}{}
+\DeclareNameAlias{sortname}{family-given}
+\DeclareNameAlias{default}{family-given}
+\DeclareDelimFormat{multinamedelim}{\addcomma\space}
+\DeclareDelimFormat{finalnamedelim}{\addspace dan\space}
+\DeclareDelimFormat[bib]{finalnamedelim}{\addcomma\space}
+\DeclareDelimFormat[bib]{andothersdelim}{\addcomma\space}
+\DeclareDelimFormat[parencite,cite,textcite]{nameyeardelim}{\addspace}
+\DeclareDelimFormat[parencite,cite,textcite]{postnotedelim}{\addcolon}
+\DeclareDelimFormat{multicitedelim}{\addsemicolon\space}
+
+\DeclareFieldFormat{titlecase}{#1}
+\DeclareFieldFormat[article,book,incollection,inproceedings,thesis,misc,report]{title}{#1}
+\DeclareFieldFormat{journaltitle}{\mkbibemph{#1}}
+\DeclareFieldFormat{volume}{#1}
+\DeclareFieldFormat{pages}{#1}
+\DeclareFieldFormat{doi}{doi\addcolon\nolinkurl{#1}}
+\DeclareFieldFormat{url}{\url{#1}}
+\DeclareFieldFormat{urldate}{\mkbibbrackets{diakses\space#1}}
+\DeclareFieldFormat{postnote}{#1}
+
+\newbibmacro*{ipb:author}{%
+  \ifnameundef{author}
+    {\ifnameundef{editor}{}{\printnames{editor}\setunit{\addcomma\space}\printtext{editor}}}
+    {\printnames{author}}%
+}
+\newbibmacro*{ipb:year}{%
+  \iffieldundef{year}
+    {\printtext{[tahun tidak diketahui]}}
+    {\printfield{year}}%
+}
+\newbibmacro*{ipb:doi-or-url}{%
+  \iffieldundef{doi}
+    {\iffieldundef{url}{}{\printurldate\setunit{\addperiod\space}\printfield{url}}}
+    {\printfield{doi}}%
+}
+% "Bogor (ID): IPB Press."
+\newbibmacro*{ipb:location-publisher}{%
+  \printlist{location}%
+  \iflistundef{location}{}{\setunit{\addcolon\space}}%
+  \printlist{publisher}%
+}
+
+\DeclareBibliographyDriver{article}{%
+  \usebibmacro{bibindex}\usebibmacro{begentry}%
+  \usebibmacro{ipb:author}\setunit{\addperiod\space}%
+  \usebibmacro{ipb:year}\setunit{\addperiod\space}%
+  \printfield{title}\setunit{\addperiod\space}%
+  \printfield{journaltitle}\setunit{\addperiod\space}%
+  \printfield{volume}%
+  \iffieldundef{number}{}{\printtext[parens]{\printfield{number}}}%
+  \iffieldundef{pages}{}{\setunit{\addcolon}\printfield{pages}}%
+  \setunit{\addperiod\space}\usebibmacro{ipb:doi-or-url}%
+  \usebibmacro{finentry}%
+}
+
+\DeclareBibliographyDriver{book}{%
+  \usebibmacro{bibindex}\usebibmacro{begentry}%
+  \usebibmacro{ipb:author}\setunit{\addperiod\space}%
+  \usebibmacro{ipb:year}\setunit{\addperiod\space}%
+  \printfield{title}\setunit{\addperiod\space}%
+  \printfield{edition}\setunit{\addperiod\space}%
+  \usebibmacro{ipb:location-publisher}\setunit{\addperiod\space}%
+  \usebibmacro{ipb:doi-or-url}%
+  \usebibmacro{finentry}%
+}
+
+\DeclareBibliographyDriver{thesis}{%
+  \usebibmacro{bibindex}\usebibmacro{begentry}%
+  \usebibmacro{ipb:author}\setunit{\addperiod\space}%
+  \usebibmacro{ipb:year}\setunit{\addperiod\space}%
+  \printfield{title}\setunit{\addspace}%
+  \printtext[brackets]{\printfield{type}}\setunit{\addperiod\space}%
+  \printlist{location}\setunit{\addcolon\space}%
+  \printlist{institution}%
+  \usebibmacro{finentry}%
+}
+\DeclareBibliographyAlias{mastersthesis}{thesis}
+\DeclareBibliographyAlias{phdthesis}{thesis}
+
+\DeclareBibliographyDriver{incollection}{%
+  \usebibmacro{bibindex}\usebibmacro{begentry}%
+  \usebibmacro{ipb:author}\setunit{\addperiod\space}%
+  \usebibmacro{ipb:year}\setunit{\addperiod\space}%
+  \printfield{title}\setunit{\addperiod\space}%
+  \printtext{Di dalam\addcolon\space}%
+  \ifnameundef{editor}{}{%
+    \printnames{editor}\setunit{\addcomma\space}\printtext{editor}%
+    \setunit{\addperiod\space}}%
+  \printfield{booktitle}%
+  \setunit{\addperiod\space}\printfield{eventdate}%
+  \setunit{\addperiod\space}\usebibmacro{ipb:location-publisher}%
+  \iffieldundef{pages}{}{\setunit{\addperiod\space}\printtext{hlm\space}\printfield{pages}}%
+  \setunit{\addperiod\space}\usebibmacro{ipb:doi-or-url}%
+  \usebibmacro{finentry}%
+}
+\DeclareBibliographyAlias{inbook}{incollection}
+\DeclareBibliographyAlias{inproceedings}{incollection}
+
+% Laporan dan sumber lain dari lembaga.
+\DeclareBibliographyDriver{misc}{%
+  \usebibmacro{bibindex}\usebibmacro{begentry}%
+  \usebibmacro{ipb:author}\setunit{\addperiod\space}%
+  \usebibmacro{ipb:year}\setunit{\addperiod\space}%
+  \printfield{title}\setunit{\addperiod\space}%
+  \printfield{howpublished}\setunit{\addperiod\space}%
+  \usebibmacro{ipb:location-publisher}\setunit{\addperiod\space}%
+  \printfield{note}%
+  \iffieldundef{pages}{}{\setunit{\addperiod\space}\printtext{hlm\space}\printfield{pages}}%
+  \setunit{\addperiod\space}\usebibmacro{ipb:doi-or-url}%
+  \usebibmacro{finentry}%
+}
+\DeclareBibliographyAlias{report}{misc}
+
+% DOCX: inden gantung 0,5 cm, tanpa jarak antarentri.
+\setlength{\bibitemsep}{0pt}
+\setlength{\bibhang}{0.5cm}
+
+% -----------------------------------------------------------------------------
+% 8. Paket pendukung
+% -----------------------------------------------------------------------------
+\RequirePackage{microtype}
+\RequirePackage{xurl}
+\urlstyle{same}
+
+\AtEndPreamble{%
+  \RequirePackage[unicode=true,hypertexnames=false,hidelinks]{hyperref}%
+}
+
+\endinput

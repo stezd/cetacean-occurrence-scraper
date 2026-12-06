@@ -1,0 +1,45 @@
+% =============================================================================
+% main.tex -- Templat Makalah Kolokium Program Studi Sarjana Ilmu Komputer IPB
+%
+% Dikonversi dari "Template Makalah Kolokium SKOM_vDes2024.docx".
+%
+% Struktur:
+%   src/
+%     main.tex              Berkas ini (entry point)
+%     config/kolokium.sty   Gaya: margin, font, judul bagian, caption, pustaka
+%     config/information.tex Data penyaji, judul, pembimbing, pembahas
+%     sections/             Sampul, judul dan abstrak, isi, daftar pustaka
+%     refs/                 Basis data BibTeX
+%     resources/            Logo IPB dan gambar lain
+%
+% Bangun dari folder kolokium-latex/: latexmk   (LuaLaTeX + Biber)
+% =============================================================================
+
+\documentclass[12pt,a4paper,oneside]{article}
+
+\usepackage{kolokium}
+\input{config/information}
+\addbibresource{src/refs/daftar-pustaka.bib}
+
+\begin{document}
+
+\hypersetup{
+  pdfauthor={\NamaPenyaji},
+  pdftitle={\JudulPenelitian},
+  pdfsubject={Makalah Kolokium Sarjana Ilmu Komputer IPB}
+}
+
+% Sampul tidak masuk hitungan halaman. Halaman judul adalah halaman 1,
+% tetapi nomornya tidak dicetak.
+\input{sections/sampul}
+\clearpage
+\setcounter{page}{1}
+\input{sections/judul-abstrak}
+\clearpage
+
+\input{sections/pendahuluan}
+\input{sections/tinjauan-pustaka}
+\input{sections/metode}
+\input{sections/daftar-pustaka}
+
+\end{document}

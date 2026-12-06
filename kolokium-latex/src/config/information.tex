@@ -1,0 +1,46 @@
+% !TEX root = ../main.tex
+% =============================================================================
+% information.tex
+%
+% Satu sumber data untuk sampul, judul, penulis, dan abstrak makalah.
+% Nilai bawaan adalah teks placeholder dari templat DOCX. Ganti sebelum
+% makalah diserahkan.
+% =============================================================================
+
+% --- Penyaji ---
+\newcommand{\NamaPenyaji}{Aldi Pramudya}
+\newcommand{\NIMPenyaji}{G6401231003}
+\newcommand{\ProgramStudi}{Sarjana Ilmu Komputer}
+
+% --- Judul penelitian ---
+% Tulis dalam Title Case, maksimum 13 kata di luar kata sambung (cek PPKI IPB).
+% Judul pada halaman makalah dicetak otomatis dalam huruf kapital.
+% Istilah asing ditulis dengan \textit{...}.
+\newcommand{\JudulPenelitian}{%
+  Judul Penelitian, \textit{Title Case}, Tidak Lebih dari 13 Kata di Luar Kata Sambung, Cek PPKI IPB%
+}
+
+% --- Pembimbing ---
+% Nama dengan gelar dipakai pada sampul. Nama tanpa gelar dipakai pada
+% baris penulis dan abstrak.
+\newcommand{\PembimbingSatu}{Dr. Medria Kusuma Dewi Hardhienata, S.Komp., Ph.D.}
+\newcommand{\PembimbingSatuTanpaGelar}{Medria Kusuma Dewi Hardhienata}
+\newcommand{\PembimbingDua}{Dr. Adriani Sunuddin, S.Pi., M.Si.}
+\newcommand{\PembimbingDuaTanpaGelar}{Adriani Sunuddin}
+% Ganti \AdaPembimbingDuatrue dengan \AdaPembimbingDuafalse bila hanya ada
+% satu pembimbing.
+\newif\ifAdaPembimbingDua
+\AdaPembimbingDuatrue
+
+% --- Pelaksanaan kolokium ---
+\newcommand{\HariTanggal}{Senin / 21 Desember 2026}
+\newcommand{\Waktu}{09.00 s/d 09.30 WIB (waktu 30 menit)}
+\newcommand{\Tempat}{Online}
+
+% --- Pembahas (hanya 2 pembahas) ---
+\newcommand{\PembahasSatu}{Nama Lengkap: NIM}
+\newcommand{\PembahasDua}{Nama Lengkap: NIM}
+
+% --- Abstrak ---
+% Kata kunci maksimal 6 frasa, lihat contoh di PPKI IPB.
+\newcommand{\KataKunci}{maksimal 6 frasa, lihat contoh di PPKI IPB.}

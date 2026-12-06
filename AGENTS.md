@@ -12,6 +12,7 @@ Seasonal habitat suitability modeling pipeline for whale shark (*Rhincodon typus
 | `_shared/` | Factory rules and contracts ([occurrence-pipeline-spec.md](_shared/occurrence-pipeline-spec.md), [codebase-conventions.md](_shared/codebase-conventions.md)) |
 | `literature/` | Converted reference papers ([literature/markdown/README.md](literature/markdown/README.md)); mounted in Obsidian as `Domains/` |
 | `ipb-thesis-latex/` | PPTA IPB 2026 LaTeX thesis/proposal deliverable ([ipb-thesis-latex/CONTEXT.md](ipb-thesis-latex/CONTEXT.md)) |
+| `kolokium-latex/` | Working copy of the SKOM Makalah Kolokium for this research. The public template is `stezd/ipb-kolokium-latex` ([kolokium-latex/README.md](kolokium-latex/README.md)) |
 | `_tools/` | Workspace utilities (`links.py` link/contract checker, `verify_stages.py` stage-invariant verifier, `pdf_to_md.py` PDF converter) |
 | `_archive/` | Superseded templates (`proposal-aldi/`, `inbox/`) and past presentation runs (`progress-bimbingan/`) |
 
